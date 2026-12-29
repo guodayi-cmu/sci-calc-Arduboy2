@@ -588,10 +588,7 @@ void Arduboy2Base::fillRect(int16_t x, int16_t y, uint8_t w, uint8_t h, uint8_t 
 
 void Arduboy2Base::fillScreen(uint8_t color)
 {
-  if (color == BLACK)
-    memset(sBuffer, 0x00, 1024);
-  else
-    memset(sBuffer, 0xff, 1024);
+  memset(sBuffer, color == BLACK ? 0x00 : 0xff, sizeof(sBuffer));
 }
 
 void Arduboy2Base::drawRoundRect(int16_t x, int16_t y, uint8_t w, uint8_t h, uint8_t r, uint8_t color)
